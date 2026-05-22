@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Method One Library — Accenture Reinvention Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",sans-serif;background:#fff;color:#222;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;outline:none}
+input{font-family:inherit}
+input::placeholder{color:#bbb}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f5f5f5}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+
+.page-wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+.pt-nav{padding-top:52px}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:300;background:#fff;border-bottom:1px solid #eee;height:52px}
+.navbar-inner{max-width:1100px;margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;margin-right:52px;flex-shrink:0}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-sub{font-size:9px;font-weight:400;color:#737373;line-height:12px}
+.nav-logo-title{font-size:13px;font-weight:700;color:#222;line-height:16px}
+.nav-links{display:flex;align-items:center;flex:1;justify-content:center}
+.nav-link{padding:0 28px;height:52px;display:flex;align-items:center;font-size:14px;font-weight:400;color:#737373;border-bottom:2px solid transparent;transition:color 0.15s,border-color 0.15s;background:none;border-left:none;border-right:none;border-top:none}
+.nav-link:hover{color:#222}
+.nav-link.active{color:#222;border-bottom-color:#a100ff}
+.nav-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.nav-icon-btn{display:flex;align-items:center;justify-content:center;padding:6px;border-radius:50%;transition:background 0.15s}
+.nav-icon-btn:hover{background:#f5f5f5}
+.avatar{width:30px;height:30px;border-radius:50%;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#f5f5f5}
+
+/* Hero */
+.hero{padding:36px 0 24px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;right:-60px;top:-20px;width:380px;height:260px;background:radial-gradient(ellipse at 70% 30%,rgba(161,0,255,0.07),transparent 70%);pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;font-weight:500;color:#a100ff;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+.hero-title-light{font-size:34px;font-weight:300;color:#222;line-height:42px;display:block}
+.hero-title-bold{font-size:34px;font-weight:700;color:#222;line-height:42px;display:block;margin-bottom:14px}
+.hero-desc{font-size:13px;font-weight:300;color:#555;line-height:21px;max-width:640px}
+
+/* Search */
+.search-wrap{position:relative;margin:24px 0 28px}
+.search-input{width:100%;height:46px;padding:0 48px 0 18px;border:1px solid #ddd;border-radius:2px;font-size:14px;font-weight:300;color:#222;outline:none;background:#fff;transition:border-color 0.15s}
+.search-input:focus{border-color:#a100ff}
+.search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search-medium{max-width:600px}
+
+/* Refine */
+.refine-wrap{border:1px solid #eee;border-radius:2px;margin-bottom:20px;overflow:hidden}
+.refine-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;transition:background 0.15s}
+.refine-btn:hover{background:#fafafa}
+.refine-title{font-size:14px;font-weight:600;color:#222}
+.refine-body{display:none;padding:16px 18px;border-top:1px solid #eee;grid-template-columns:repeat(4,1fr);gap:20px}
+.refine-body.open{display:grid}
+.refine-col-title{font-size:10px;font-weight:600;color:#737373;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px}
+.refine-option{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:300;color:#222;margin-bottom:6px;cursor:pointer}
+.refine-option input{accent-color:#a100ff;cursor:pointer}
+
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.toolbar-count{font-size:13px;font-weight:400;color:#222}
+.toolbar-count strong{font-weight:600}
+.toolbar-right{display:flex;align-items:center;gap:8px}
+.sort-btn{display:flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid #ddd;border-radius:2px;font-size:12px;font-weight:500;color:#222;background:#fff;transition:background 0.15s}
+.sort-btn:hover{background:#f5f5f5}
+.view-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:2px;background:#f0f0f0;transition:background 0.15s}
+.view-btn.active{background:#222}
+.view-btn:hover:not(.active){background:#e0e0e0}
+
+/* Card grid */
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:8px}
+@media(max-width:960px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.card-grid{grid-template-columns:1fr}}
+
+/* Card */
+.card{background:#fff;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.09);display:flex;flex-direction:column;border:1px solid transparent;transition:box-shadow 0.18s,border-color 0.18s;width:100%;overflow:hidden}
+.card:hover{box-shadow:0 6px 22px rgba(161,0,255,0.12);border-color:#e0ccff}
+.card-header{height:112px;position:relative;flex-shrink:0;background:#d0cce0;overflow:hidden}
+.card-header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-header-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.04)}
+.card-header-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px}
+.card-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.card-chips{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:0;align-items:center}
+.chip{padding:2px 8px;font-size:9px;font-weight:700;line-height:14px;border-radius:2px;white-space:nowrap;letter-spacing:0.02em;flex-shrink:0}
+.chip-secondary{padding:2px 7px;font-size:9px;font-weight:300;line-height:14px;border-radius:2px;background:rgba(255,255,255,0.8);border:0.5px solid rgba(255,255,255,0.85);color:#000;white-space:nowrap;flex-shrink:0}
+.card-title{font-size:15px;font-weight:600;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.card-title.dark{color:#222}
+.card-bookmark-btn{padding:2px;display:flex;flex-shrink:0;transition:opacity 0.15s}
+.card-bookmark-btn:hover{opacity:0.7}
+.card-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.card-desc{font-size:12px;font-weight:300;color:#222;line-height:18px;flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{padding:2px 8px;font-size:9px;font-weight:500;line-height:14px;border-radius:2px;white-space:nowrap}
+.card-footer{height:40px;background:#fff;border-radius:0 0 4px 4px;display:flex;align-items:center;padding:0 10px 0 14px;gap:6px;border-top:1px solid #f2f2f2;flex-shrink:0}
+.card-footer-text{flex:1;font-size:11px;font-weight:500;color:#3d3d3d;text-transform:uppercase;letter-spacing:0.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-footer-text.id{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:#555}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:32px;padding:20px 0 8px;border-top:1px solid #eee;font-size:13px}
+.page-num-active{font-weight:700;color:#222}
+.page-of{color:#737373}
+.page-arrow{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid #ddd;border-radius:2px;background:#fff;transition:background 0.15s}
+.page-arrow:hover{background:#f5f5f5}
+
+/* Breadcrumb */
+.breadcrumb{display:flex;align-items:center;gap:6px;margin-top:20px;margin-bottom:20px;flex-wrap:wrap}
+.bc-btn{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:400;color:#737373;transition:color 0.15s;padding:0}
+.bc-btn:hover{color:#222}
+.bc-btn.active{color:#222}
+.bc-sep{color:#ccc;font-size:13px}
+
+/* Page heading */
+.section-h1{font-size:32px;font-weight:700;color:#222;margin-bottom:12px;line-height:38px}
+.section-desc{font-size:13px;font-weight:300;color:#555;line-height:21px;max-width:700px}
+
+/* Framework diagram */
+.fw-wrap{display:flex;gap:40px;align-items:flex-start;margin-top:28px;flex-wrap:wrap}
+.fw-diagram{width:256px;flex-shrink:0}
+.fw-outer{background:#6a00c8;border-radius:4px;padding:10px;cursor:pointer}
+.fw-label{font-size:10px;font-weight:600;color:#fff;text-align:center;margin-bottom:8px;letter-spacing:0.05em}
+.fw-methods{background:#fff;border-radius:3px;padding:8px;margin-bottom:6px;cursor:pointer}
+.fw-methods-label{font-size:9px;font-weight:600;color:#6a00c8;text-align:center;margin-bottom:6px;letter-spacing:0.04em}
+.fw-deliverables{border:1.5px solid #6a00c8;border-radius:2px;padding:8px;cursor:pointer}
+.fw-deliverables-label{font-size:9px;font-weight:600;color:#6a00c8;text-align:center}
+.fw-techniques{background:rgba(255,255,255,0.15);border-radius:2px;padding:5px 8px;cursor:pointer}
+.fw-techniques-label{font-size:9px;font-weight:600;color:#fff;text-align:center;letter-spacing:0.04em}
+.fw-bottom{display:flex;gap:3px;margin-top:6px}
+.fw-bottom-item{flex:1;background:#fff;border:1px solid #ddd;border-radius:2px;padding:5px 3px;text-align:center;font-size:7.5px;font-weight:400;color:#555;line-height:12px;cursor:pointer;transition:background 0.15s}
+.fw-bottom-item:hover{background:#f5e5ff;border-color:#c080ff}
+.fw-info{flex:1;padding-top:4px;max-width:460px}
+.fw-info-chip{display:inline-block;padding:4px 14px;border-radius:2px;margin-bottom:14px;transition:background 0.2s}
+.fw-info-chip span{font-size:12px;font-weight:600;color:#fff}
+.fw-info-desc{font-size:13px;font-weight:300;color:#333;line-height:22px;margin-bottom:18px;transition:opacity 0.2s}
+.fw-info-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#222;transition:color 0.15s}
+.fw-info-link:hover{color:#a100ff}
+
+/* Discover section */
+.discover-section{margin-top:72px;padding-top:48px;border-top:1px solid #eee}
+.discover-title{font-size:26px;font-weight:700;color:#222;margin-bottom:8px}
+.discover-desc{font-size:13px;font-weight:300;color:#555}
+
+/* Footer */
+.footer{background:#fff;border-top:1px solid #eee;margin-top:80px}
+.footer-inner{max-width:1100px;margin:0 auto;padding:48px 28px 36px;display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:40px;align-items:start}
+@media(max-width:700px){.footer-inner{grid-template-columns:1fr}}
+.footer-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-brand-name{font-size:15px;font-weight:600;color:#222}
+.footer-copy{font-size:11px;font-weight:300;color:#737373;line-height:18px;margin-bottom:12px}
+.footer-links-row{display:flex;gap:16px}
+.footer-link{font-size:11px;color:#a100ff}
+.footer-link:hover{text-decoration:underline}
+.footer-col-title{font-size:13px;font-weight:600;color:#222;margin-bottom:14px}
+.footer-col-link{display:block;font-size:12px;color:#a100ff;margin-bottom:9px}
+.footer-col-link:hover{text-decoration:underline}
+.footer-feedback-title{font-size:13px;font-weight:500;color:#222;margin-bottom:6px}
+.footer-feedback-desc{font-size:12px;font-weight:300;color:#737373;line-height:18px;margin-bottom:16px}
+.feedback-btn{padding:10px 22px;border:1.5px solid #222;background:#fff;border-radius:2px;font-size:13px;font-weight:500;transition:background 0.15s}
+.feedback-btn:hover{background:#f5f5f5}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:#222;color:#fff;padding:10px 20px;border-radius:4px;font-size:13px;z-index:9999;opacity:0;transform:translateY(8px);transition:all 0.22s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Sidebar toggle */
+.sidebar-toggle{position:fixed;left:8px;top:64px;padding:8px;cursor:pointer;z-index:200;opacity:0.4;transition:opacity 0.15s;background:none;border:none}
+.sidebar-toggle:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══ NAVBAR ══════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" onclick="showPage('library');return false;" href="#">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="3,3 19,11 3,19" fill="#a100ff"/></svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-sub">Accenture Reinvention Console</span>
+        <span class="nav-logo-title">Method One</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <button class="nav-link active" id="nav-learn"       onclick="showPage('library')">Learn</button>
+      <button class="nav-link"        id="nav-methodology" onclick="showPage('standard')">Methodology</button>
+      <button class="nav-link"        id="nav-resources"   onclick="showPage('library')">Resources</button>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      <button class="nav-icon-btn"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#737373" fill-rule="evenodd"/></svg></button>
+      <div class="avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#bbb"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#bbb" stroke-width="1.5" fill="none"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<button class="sidebar-toggle" title="Toggle sidebar">
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="1" y="2" width="18" height="16" rx="2" stroke="#555" stroke-width="1.2"/><path d="M7 2v16" stroke="#555" stroke-width="1.2"/></svg>
+</button>
+
+<!-- ═══ PAGE: LIBRARY ════════════════════════════════════ -->
+<div id="page-library" class="pt-nav">
+<div class="page-wrap">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Method One</p>
+      <span class="hero-title-light">Welcome to</span>
+      <span class="hero-title-bold">Method One Library</span>
+      <p class="hero-desc">Reinventors deliver with Method One. Get all the Standard Approaches, Methods, Deliverables, Techniques, Reference Standards, and other helpful resources in one central place to help you deliver projects with excellence.</p>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Find what you&#x27;re looking for" id="lib-search" oninput="filterCards('lib')">
+    <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+  </div>
+
+  <div class="refine-wrap">
+    <button class="refine-btn" onclick="toggleRefine(this)">
+      <span class="refine-title">Refine your search</span>
+      <svg id="refine-icon-lib" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="refine-body">
+      <div><p class="refine-col-title">Category</p><label class="refine-option"><input type="checkbox"> All</label><label class="refine-option"><input type="checkbox"> Standard Approach</label><label class="refine-option"><input type="checkbox"> Method</label><label class="refine-option"><input type="checkbox"> Deliverable</label><label class="refine-option"><input type="checkbox"> Technique</label></div>
+      <div><p class="refine-col-title">Industry</p><label class="refine-option"><input type="checkbox"> All Industries</label><label class="refine-option"><input type="checkbox"> Financial Services</label><label class="refine-option"><input type="checkbox"> Healthcare</label><label class="refine-option"><input type="checkbox"> Technology</label></div>
+      <div><p class="refine-col-title">Tags</p><label class="refine-option"><input type="checkbox"> Reinvention Partner</label><label class="refine-option"><input type="checkbox"> Engine</label><label class="refine-option"><input type="checkbox"> Pre-Release</label><label class="refine-option"><input type="checkbox"> Unrestricted</label></div>
+      <div><p class="refine-col-title">Status</p><label class="refine-option"><input type="checkbox"> All</label><label class="refine-option"><input type="checkbox"> Active</label><label class="refine-option"><input type="checkbox"> Pre-Release</label><label class="refine-option"><input type="checkbox"> Coming Soon</label></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <span class="toolbar-count">Filtered results <strong id="lib-count">(99+)</strong></span>
+    <div class="toolbar-right">
+      <button class="sort-btn">A &middot; Z &nbsp;<svg width="10" height="6" viewBox="0 0 11 5.2" fill="none"><path d="M10.91.12C10.79-.03 10.57-.04 10.42.09L5.5 4.38.58.09C.43-.04.21-.03.09.12-.04.27-.03.49.12.61l5.15 4.5c.13.12.33.12.46 0l5.15-4.5C11.03.49 11.04.27 10.91.12Z" fill="#222"/></svg></button>
+      <button class="view-btn active" id="lib-grid-btn" onclick="setView('lib','grid')"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="0" y="0" width="6" height="6" rx="1" fill="#fff"/><rect x="8" y="0" width="6" height="6" rx="1" fill="#fff"/><rect x="0" y="8" width="6" height="6" rx="1" fill="#fff"/><rect x="8" y="8" width="6" height="6" rx="1" fill="#fff"/></svg></button>
+      <button class="view-btn" id="lib-list-btn" onclick="setView('lib','list')"><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><rect x="0" y="0" width="14" height="2" rx="1" fill="#555"/><rect x="0" y="5" width="14" height="2" rx="1" fill="#555"/><rect x="0" y="10" width="14" height="2" rx="1" fill="#555"/></svg></button>
+    </div>
+  </div>
+
+  <div class="card-grid" id="lib-grid">
+
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#000;color:#05f0a5">Deliverable</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Deliverable name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Variants</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#05f0a5;color:#000">Method</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Method name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span><span class="tag" style="background:#d1bbfb;color:#222">[Engine]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Deliverables</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#000;color:#05f0a5">Deliverable</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Deliverable name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Variants</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCACoATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwDz2JEiUKihR7d/rUoaoA1OBroIuTg04NUANPDUWAnB96cD6VAGqVMswA/GlYZYiXccnp/OrQOBgVApAAA4Ap4PvVJDRODmlBqEGpAaBjiaKTPHajNAGZqWmLMpmgUCUckAcN/9esA5HHQ12VYWsWIQm5iACk/OB2Pr+NJoLGSaQ9KM0negQdaKM0lABmkozSUALSZopKAYppKOKTr1oEBoozmimAZpD7UuaaaBB25o7UUYJIAGSTwKAJIYjNIFHA6k+grURFRQqjAHQVHbxeTEAR8x5J/pU1MTYtFJRQAUUUUgFo9qKKBH2DRRRXManxuDTwTUAPvTw1dBmTA08NUANPDUATA1agGFz3P8qpA5IA71eUgAAdhinFDRMDxTgaiBpwNWMmB6U8GoAe1PB9KQ0TA07PvUSning0hodTXRXQowBVhgg9xTs/lRmkM5O9tmtLl4jkjqp9Qen+faq+a6PWLXz7UyKMvHyPcdx/X8K5rNJoQtIaKTvQIWkNFFAAetJRSZoAKKKSgQtJRRTAQ0tFIRyaACrNlFvkLnovT3NVsZ4xWtDGIolTHQZPue9AmPozS0namIKOeKOaAeKAFopKBQA4UdOlApaQj7AooormNT4wBz3pwNQg+9OzXQZkwNPB96hB96cDQBYiOZFHvV0H3rPhP7xfrV3NXHYaJwc04GoVNPB5pjJQaeDUINPBoAmBp4PvUIOKeD+NJlEwPvS1GDin5yOtIYHkYNclfQfZbuSLHAOV+h5FdbwaxdehykU4AyDtP06j+v50hGJmjtSZopALmkopKBAaOtHej2zQAUY70fU0dBQIOM0UEdqMdKYCcfjQfalOM8UYP4UAS2qb5wSMheT/StI1WsUxGzEYycD3Aqzj2qkiWw/CjvzRjNHagAHJ56UUHijPbilYAxS0Y4z0ooEFOH6U0cUopAfYNFFFcxqfFIJFOBpMcUg4roMyQGng1CDTweaAJ42w6n3FXweaywea0EbcoPqKqI0TA08HNRKT6U7NUBKDzTwaiB5609TQMlBp4NRA9MU8GgaJQaep9KiBp6npipGiTNVNSi83T5lxyF3D6jn+lWxyM0jAMpUgYIwfxoGcXnmilZdrMp6gkH8KTFSITFFHtR7UCAjHXmjj0pcYopgJS0uKMUCEApcUUoHFFgEx+NIRgU7FPij3yqvOCefpVWEX4EKQqpGOOfrUmOaOevSlxxTsK43Hr0o/CnflSEcZ6UCEoAB5pcdaQCkAnOaWjHNHegAH/6qWjvmjGakD7BooormNT4qI5pKcRSYrpsZje9OB5oxjtSZwfTikBIDVy2bKEZ5BqkD7VYtzhyOxFVHcC8ppwI7Gowec04GrsNEgPNPBP4VGDTx7UDJFNSKfSohUikUrASKcU9SfSo164zTxSKJAeM0vNNWnjHaiwXOQuxi7nHpIw/U1Dip7o7ruc9jIx/U1DipEGPTFGOKXFAHtRYBMce9GKXFKBx6UWATFGPSnY9qMVVhCYpcfnS4x9aXHagBuKuWcfVyB6Cq6IXYKByelaSKEUKOgFNIlsXHrSY9aXB5pcelOwhuMUYpccUYGaAG4pO3tTsH2HvSY9qVgE9u1FKRj3pPbpxQAc80uPekpakD7AooorlNT4sxmkx60porqMhuOaQg4z0p1IeaVhgOPwqaM4kX61COtPXt60AaS08fhmmLgge9PXtx+lagPHr3p4600U4Z/Giwx469MU8Z9KYKkUUrDTHrTxwaYtPA570mhjx2p7EKpYngDJpo4xUGoS+Vp8pHBI2j6nj+WaQzl2JZixPJJJ/Gm4+tPxz6UY46UhDcUEU4DpS49KLANxjt+dKBS4xRjjFMQYoFLjmjFNIQmDS4pcVYt4C5DsPlB4HrTSuFyS2h2L5jDk9PYVYH0pRR19aqxDYAEDpR2oFFKwwIyOaQil/SjHWgQhGaQjjFOwPSkxxSAbjJpMd6d0NIRmkwE6GlHWjHNAqQPr+iiiuU2Pi2kNLQfWusyEI560mMc4pe1GKLAIBzjvUgFMxT1HSiwGgoyAD6VIBimAYxzUgFaWGOFPH4U0DuaeBxxRYBQKkUe9NFPA70rDHgU8DjimqKeo5osMeBWPrU+6RIFPC/M31PT9P51qyyrBC8j9FGfr7VzMrtLK8jHliSalhcjxRtp2AaMUWAbjjpRinYoxRYBuM0oH4U6kxiiwgx1ox0707BJAxk1ZhtwMM4z7Y/nTSuDYyGAuQzAhR0HrVsdOBjA4xQPTFHXNWlYlsUUZ6UZoHtQIXtS4pOKXGOlAAOaCPSjrR9aTAbigjmne/FJjNIBuMGkPHOP604jIx+tJUsBMdiRmjnNLSY6VIH19RRRXKbHxbRSUZrsMg70vaijnFABj0qRBkgeppgHJqaIZkXPqKEgLuOlSLwKao4qQCtLDFAqQDpimgU8ZzQAoHvTxTRingcUAOAqQdOtMFUtQvNgMMR+Yj5iD0Hp9aljK2pXfnyCJDmNTyR0J9aoY9zS4PajmpGJjPNGKUg0YxTEGOKSlo5zwOtAByOtOjiaQ8DgdSelSxwZ5fgelWAAAAAAB2qlG+4mxscSxjgEnuTUlJg4paq1hXDqKUcf0o7Ue5NAg4HIpR69KSlweuKAFFL6DikHHalpABGKTpTgOOKSgBD+eKP50Gjj6VLAbRilpDn60gDHpSUuOtBHTNSwR9eUUUVyGx8WZxSZ/SkzRmusyHZyRilpoNKMkimA9euc/pViAZlH41CBVi3GZCfQU0BcUcdqeBzTBwfSngVoA8DingDNNA4xTwMUDFAqQU0AHtVS6vggKQkFuhYdB9KT0Afe3ohUxxkGQjk/3f/r1kHk55JPU0Ekkkkk9cmipeoCYoxS8Uh6UgFpOc/SlqSKIucnIUd/Wna4DEjZzgDp1PpVqOFUGQMn1NSABRgDA9qKtITYlHb1ox7UUxAPelopO9IBc8+1KPxozz+FAoAAOaUUn407pigAFKPU9aSjoMngDqfSkIXnHXNIXVB8zAfU1VluSSVjOB696rkkkkkk+uaTYFxruNeBlvoKha9PIVAPqarnrTTSuMma8lJ4Cj8KYbqY/x4/AVHSVLBDjczE/6w/lTTNKc5kb86a3WkxUDPtWiiiuY1PijNGaaD/8AWoznvXVczJATTlHHNMXmpAOKaESKKt2w5Y/SqozVy1GFJ75qo7gWBzzUi0wACn5ABJIAHr2rQB4FKzrGu52AHfPeqct8qAiMbj6ngD/GqTyvK25mJP8AKk2NIs3F60oKplU6E9zVQ4ooqb3AM+tGaTt1o7UAL+NJ0FFH40APjQyOFHTqfpV0AKAAMADgVHbptjyRgtz+FS/WqSsJsSk9TnnNL36c0maYg60UYPSjqKYC9DRg0hpaQC0CigUAKOlLikHFLxj60AA65qrdS5Plg8DrVpiFUsewzWaSSSSeSck0mxAelJ2Io4IpM1IwNN/rTjTe3WkwEpD70tJUjGnrSU7NN/nUjR9q0UUVzGgUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//2Q==" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#000;color:#05f0a5">Deliverable</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Deliverable name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Variants</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCACoATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwDzSGBIVwg57k9TUhooxmulFiUuKADTgKYDcGjFP20oX2oGR4NTQj5T7mgJ3xU0aYX8aYDcZpMVMUNJs9qdgIiKTFS7fakK0wI8UYqTb7Um2gYzH50dqdtoxQAnvRS4owRQACq9ymCHH0NWMc0joHQr6jj60PVBYoilpMEHHeishDhQKOpoANDEOopAM0uKQgpcUoFOC0ANApwUninBangiLEE0WuA6GLAyRzU22pQgAxinbPatErDRDto2+1WNhpNntTGV9p9KaVqzsPpTShoEVytRlatFPao2THagD6zooorjIPjnFOxSgZpyrmuksQDNPVKkVPapUj9qYEIjp4jPpVgRe1PEQ9KYyqI6mij+U/WpxGPSnxoASMU0gIPLPpRsq3spDH7VVgKhTrxTSlXPLppj46UWAplPakKVb8ukMftRYZU2UhQ+lWjGfSk8v1FFgK2ykKVZ2e1Js9qLAV9tG32qxspNlAGZNHiU4HB5pmz2q9cx8qcdRioNhrNrUlkAX2pQp9KnEftTvL9qkCALTgh7VMI/aniOiwEISniM1OI/apBFzSsIrrESRxWhDDhRxSQw5YcdKvLGAMYqorqBXEdP8upwlOCVYyv5dHl+1WdlLs4osBVMftTTH14q3spNntQBSaP2qNo/arxSmNH7UWA+nqKKK4yD4+AqdEzTEHNWY1rpLHIlTrHSonFTomKpAMVOOlOCVIFp2KaAiCe1OVcMDingUuKYIXYKQrUgGRmjHtVIZFs9qTZUuKQimMi2Cm7KnIpCKAIClNKe1WNoPak20WAr7Pak8v2qxtpdtAFfZ7Uhj9qs7fak2e1IRRuIsqD71B5XtWjMnyDjvUGyokhPcreVSiIelWdlKEqQIFiHpThH7VPspwQelIREI/anhPapQgpypkgYpAPgjwM4qfbSxphRxUgArRLQZHtpwHtT8UYoAZijFPAxRigBuKQrT8UuKBERWmlAe1TkU0rQB9IUUUVxknyMgq1EOlVo6uRdBXSWWEFTKKiSplqkIXGKMUe9LTQxKOtFFNAh68ig0J3FLVIYlBooNMApKWk+lAwpMUtFACYoxS4pcUAJijHtS4paBEMw4A96iCj0qWU5YD0FMFZyE2JtFLilFOxzUiG4FOxRinAUAIBT0XJpAKnhTnNLqIlAwAKMU7FGKsoQD1pcUuKMUXEJijFOxS4oGNxQBTwKXHNAiPFBFSEe1IRQB9E0UUVxknyPGeatxHgVRQ1bibiukouoelSqaroamU00BLRSA0tUAlFLSUxpjk706kj707FNDG0UvekqgCiiigAoxR3ooAKKKUCgAx9KXpknpRio5WwoUdT1+lJsVyJjkk9yaAKTFOA4rMQAU4CgCnAVLYCYpcU7FOA7UCGquSBVxEwvSmQx9yKsAVSQ0NxRinYNLimMYBS4p2KAKLiEAoxxTsUoFADcUuKcBS4oAbikxT8UhFAH0JRRRXGSfIKGrEbdKqA1MjV0FmhG1WEbiqEb1ZjemItg0+oVNSA1SAdSUtFNMBydDTqRB8v406qGIaTFLRimMSkp2KKAExRilxRQAYoxRRwASeBQAEhVJPQVWJLMSe9LI5dhjoOlIBxUNkthingUgFPAqRABTgKAKeBSAQCp4oiTkjiliiJIJHFW0QAYAoSAaqYHSlAp4FGKsYzFLinYoxSAbilxTsUuKBDMUoFOxRimA3FLinYoxQA3FJin4pMUAfQFFFFcYj48BqRTzUdKDXQWWUbBHNWUeqKmp0fFNMDQR+2amVqpI/vVhX6UxFoHNLUSN71IDTAlUfKDS0L90fSl+lUgEIpMU6kIpjExRilxRigBKMUtISFBJIwO9FwDoMniq8km84GcD9aSSUucDgZ/Omd6lsVxwHFOApBTlqRDgKeBTVFTIhYgAUACgk4AqxFASQSKkigAwSKsKABxQkAioAMAU7FOAoxzTAQCjFPxQBQFxuKMU7FGKAG44oxTsUYoAbijFOxRigBuKMU7FFMBuKMU6mmgD36iiiuMR8eUUtJXQUOB5qRTUVOBIoGWUfFWUeqKmpkemBoK9Sq3HWqKPVhHyRz3qkI0FPApRUQb3p4bNUMfRSA0Z4oAWimu6oPmIHtUDzk8KMD170XQiV5VQcnJ9BVd3ZzknjsPSmck5oqW2xXFFLSCnAd6QCgU9QTxihELHAFXIYAACRSAZDAW5I4q9HEFAwKVQAMAU8UwHAU4CkFOFAC4pcUCloAMUAUuKKYCYoxS96SgAxSUtN3Ad6LgKaMUwyCm+aKV0K5JRUXmUnmGjmQXJjTc8VF5h9aaXOOtLmA+haKKK5gPj2iiitygoB5o60Uxjweaep5qIU4GmgLCPViN/nHPcVSVualjb5hz3FNAaivUquKznu0iGCct6Dr/APWqu9675AO1fQf407oRstcInBYE+g61C12zcKNo/M1lrL71KslJyEWy5JyTk+ppwNVRJ708PSuBPkUuah3j1pQ4ouInzUsSFz7VXjO4gCtCEBFHrQhk8UaoB61OpFQBqeGpgTg08GoA1PDUATA+tPBqHdTt1AEoNLmo9wpd1AEmaM1Hu96N3vQBJmmlgBk0wtjvVeWXnANJuwErS54FRlyepqDf70b6VySbdRuqDf70hekBPuo3VAZKb5lAWJy/vTC/vURkqNpPegVj6WooorAo+PaKWkrcoKXFAoFCGGKcKSlFMBc981SuNQIbZCeQeW/w/wAajv7rbmFDyR8xHb2rPzQ30QNmor55zknnJ71Ir1TgfMYGeRxUoNK4i4r+9PEnvVMOacHp3AurL708S+9Ut5x1pwk4ouFi+JfelEvvVESe9PWQlgM0Csa9pydxq+HrOt22xjtU4k96paDsXQ/vTg/vVLzKcJeetAWLwkHrTxJ71REnvTxJ70hWLwk96eHqiJPepBJ70BYt76cHqoH96cH96YWLO+gv71X30b/egLEskuFJzVNpck806d8L1qnvzUsRY8z3pN/vUG/NIXpAT76Qv71Dvpu/3oAsb6Tfx1qAv703fQBOX96YXPrUJeml6Qj6nooorEYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//2Q==" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#05f0a5;color:#000">Method</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Method name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span><span class="tag" style="background:#d1bbfb;color:#222">[Engine]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Deliverables</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#80a0f7;color:#fff">Technique</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Technique name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:#e3daf6;color:#222">[Reinvention Partner]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#000;color:#05f0a5">Deliverable</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Deliverable name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text id">[ID Code] &nbsp; # Variants</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" >
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#3d5491;color:#fff">Reference Standard</span>
+                  
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title dark">[Reference Standard name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            <div class="card-tags"><span class="tag" style="background:rgba(61,84,145,0.15);color:#222">[Reference Standard type]</span><span class="tag" style="background:#f7f7f6;color:#222">[Reference Standard subtype]</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text">UNRESTRICTED</span><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="5" stroke="#737373" stroke-width=".5"/><circle cx="5.5" cy="3.3" r=".5" fill="#737373"/><path d="M5.5 4.8v3.4" stroke="#737373" stroke-width=".5" stroke-linecap="round"/></svg>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div class="pagination">
+    <span class="page-num-active">1</span>
+    <span class="page-of">of 20</span>
+    <button class="page-arrow"><svg width="7" height="12" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></button>
+  </div>
+
+</div><!-- /page-wrap -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="3,3 19,11 3,19" fill="#a100ff"/></svg>
+          <span class="footer-brand-name">accenture &nbsp;|&nbsp; Method One</span>
+        </div>
+        <p class="footer-copy">Copyright 2001&ndash;2026 Accenture.<br>Accenture confidential. Internal use only.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy statement</a>
+          <a href="#" class="footer-link">Terms of use</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <a href="#" class="footer-col-link">About Accenture</a>
+        <a href="#" class="footer-col-link">Contact us</a>
+        <a href="#" class="footer-col-link">Help Guide</a>
+      </div>
+      <div>
+        <p class="footer-feedback-title">Questions or comments?</p>
+        <p class="footer-feedback-desc">Let us know what we&rsquo;re doing well or where we went wrong.</p>
+        <button class="feedback-btn" onclick="showToast('Thank you for your feedback!')">Provide feedback</button>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page-library -->
+
+
+<!-- ═══ PAGE: STANDARD APPROACHES ═══════════════════════ -->
+<div id="page-standard" class="pt-nav" style="display:none">
+<div class="page-wrap">
+
+  <div class="breadcrumb">
+    <button class="bc-btn" onclick="showPage('library')">[Industry] <svg width="10" height="6" viewBox="0 0 11 5.2" fill="none"><path d="M10.91.12C10.79-.03 10.57-.04 10.42.09L5.5 4.38.58.09C.43-.04.21-.03.09.12-.04.27-.03.49.12.61l5.15 4.5c.13.12.33.12.46 0l5.15-4.5C11.03.49 11.04.27 10.91.12Z" fill="#737373"/></svg></button>
+    <span class="bc-sep">/</span>
+    <button class="bc-btn active">[Standard Approach] <svg width="10" height="6" viewBox="0 0 11 5.2" fill="none"><path d="M10.91.12C10.79-.03 10.57-.04 10.42.09L5.5 4.38.58.09C.43-.04.21-.03.09.12-.04.27-.03.49.12.61l5.15 4.5c.13.12.33.12.46 0l5.15-4.5C11.03.49 11.04.27 10.91.12Z" fill="#555"/></svg></button>
+  </div>
+
+  <div style="margin-bottom:28px">
+    <h1 class="section-h1">Standard Approaches</h1>
+    <p class="section-desc">Discover our curated collection of industry-proven frameworks. Filter by your specific industry and technology to find foundational strategies designed to drive scalable, consistent results.</p>
+  </div>
+
+  <div class="search-wrap search-medium">
+    <input class="search-input" type="text" placeholder="Find a recommended approach" id="std-search" oninput="filterCards('std')">
+    <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+  </div>
+
+  <div class="refine-wrap">
+    <button class="refine-btn" onclick="toggleRefine(this)">
+      <span class="refine-title">Refine your search</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="refine-body">
+      <div><p class="refine-col-title">Industry</p><label class="refine-option"><input type="checkbox"> All</label><label class="refine-option"><input type="checkbox"> Financial Services</label><label class="refine-option"><input type="checkbox"> Healthcare</label><label class="refine-option"><input type="checkbox"> Technology</label></div>
+      <div><p class="refine-col-title">Specialization</p><label class="refine-option"><input type="checkbox"> eCommerce</label><label class="refine-option"><input type="checkbox"> Cloud Migration</label><label class="refine-option"><input type="checkbox"> Data &amp; Analytics</label></div>
+      <div><p class="refine-col-title">Status</p><label class="refine-option"><input type="checkbox"> All</label><label class="refine-option"><input type="checkbox"> Active</label><label class="refine-option"><input type="checkbox"> Pre-Release</label></div>
+      <div><p class="refine-col-title">Tags</p><label class="refine-option"><input type="checkbox"> Reinvention Partner</label><label class="refine-option"><input type="checkbox"> Engine</label><label class="refine-option"><input type="checkbox"> Unrestricted</label></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <span class="toolbar-count">Filtered results <strong id="std-count">(99+)</strong></span>
+    <div class="toolbar-right">
+      <button class="sort-btn">A &middot; Z &nbsp;<svg width="10" height="6" viewBox="0 0 11 5.2" fill="none"><path d="M10.91.12C10.79-.03 10.57-.04 10.42.09L5.5 4.38.58.09C.43-.04.21-.03.09.12-.04.27-.03.49.12.61l5.15 4.5c.13.12.33.12.46 0l5.15-4.5C11.03.49 11.04.27 10.91.12Z" fill="#222"/></svg></button>
+      <button class="view-btn active" id="std-grid-btn" onclick="setView('std','grid')"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="0" y="0" width="6" height="6" rx="1" fill="#fff"/><rect x="8" y="0" width="6" height="6" rx="1" fill="#fff"/><rect x="0" y="8" width="6" height="6" rx="1" fill="#fff"/><rect x="8" y="8" width="6" height="6" rx="1" fill="#fff"/></svg></button>
+      <button class="view-btn" id="std-list-btn" onclick="setView('std','list')"><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><rect x="0" y="0" width="14" height="2" rx="1" fill="#555"/><rect x="0" y="5" width="14" height="2" rx="1" fill="#555"/><rect x="0" y="10" width="14" height="2" rx="1" fill="#555"/></svg></button>
+    </div>
+  </div>
+
+  <div class="card-grid" id="std-grid">
+
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCACoATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwDCxzRiloxXUmWNIoxTsUmKaYXEopcUlNMYqDLqPUir1U4v9av1q5VIEJRQaKoYZozSE0maBjhRmm5pQaLAPopuaM0CKup232uxdQMuo3L9R2/HkVyGa7nNchqkH2bUJUAAUncoA7Hn/EfhUsCqDxRSZ5oz0qQFozzSUZ4oEL7ClpOCaKAHZyaPxpBzS0mAZpetJ9KM0hC9qXGelIDT4wSwFIC7AuEzUuKEGFApapaDEPWmmnGkpgIaQ0uD1o5oAaeaQ0pGKQigD61ooorjMz5jBpc1GDTgcV1WLsPxmkxQDSg5o2AQikxTiKQimmAIcSKfQirxqhV0HKg+ozVRGBpKU0h9qsYUlBpO1AC0UlGaYxc0oNNzSikA6sLxHDxDMB3KE/qP61uVn63Hv0yQ4yUIYfnj+RNJgcrmlzTRRUiHZ9KKSlye1IQD/wDXTqaKUdaQC/zopM+opc0mAUo4NJ2pc80AH9KsWy5bNVx9BV61TC5xSS1EiyBQaWgCrGNx9DRj8KdikxQAhpKdijFADMUYI6U/FIR+FAH1hRRRXGZny9mlBqMGnA12NGhJmnA1GDTgaTQrEmciikBp3UUtgG1ZgOY8dwcVWNS25wxU9CM1SeoIsU2nUhq0UNNIaU0lNABooNJTGLQKTilFAC56VX1FQ2nXA9IyfyGasVBfEDT7kn/nk38jSA4vPpS03mndBzmoEGaXNJzmgUmIcKO9HPcmjGKQC96OtGKMdKTAWjrRilx27UCHRglgMVpxqFUAVVtYsncRgfSr2OMAU0gQY9qKUDNKBxTGNxnrRjPbNPAp22gBgFG2pNtLt46UARbeKQrU22k2fjQB9T0UUVxmZ8sg04GowaeDXc0aDwaeDUeacDSaAkBp4NRg04HipYmOpYziRT74pO1J0OaSAvHrTTTjTTWiGNNIaU0VQxDSUppKYwpRSUtDABVPV32aXOfUAfXJA/rV2sfxFNstYoQcFmJP0H/1yKliOcAzS89aTHY9aUVIgx06mnYHpSAGnY96TATp604AmlA9e1KAM0AJijFOA9qcF6YFSA0CnxRF2FOWMuQAK0LeAIoJHNCVwHRR7FAxT8c0/B9MUuKoBoX1pQKeFp+3v0oAjC+1OCZp+32p4SgCMLShKlCc8CnbKAINlJs56VY2e1IUoA+mqKKK4zM+VqeDUYp4r0DUfTh0pg6U9ahiY8U9ajFPXrUsTHjpSUCikBd7D6Uhp3QYpprRDEpKWkqhid6KKKAEHSloooGLXKazc/adQYKQUjG0Ed8df1zW/qd2LOzZwQJG+VB7nv8AgOa5HrzzmpbEGPQ/hSgcUYyacBUiACnY6Y5pQOKeq0ANAp4WnKvTipAlICMLzUiRFyABU0UDORxWjDbBAOOaLAQW9sEAJHNWQnHQVME9qXbzTAhC+tKE9am2HmlCelAEQWnBKlCe1KE5oAjCU8Lx0p4SnhPagCMJTwntUgSl20ARFaQpU+32pCtAj6NooorjIPlUU8U0CnCu9s1HDpTxTBUgqRCinimCnipYmOpRyQPU0lLGMyKPcVIF00lLTc1ohiUlLSGqGJRRRimAUjsqKXYgKBkk9AKdXOazqYnJt4GzGD8xH8RHb6VLdhtlTUr0310WBIjXhAew9fqf8Kp4oHX0pQM9qm5I4DinAZI4pAORUiikAoHt+dSKvfFCDpxVmGBnOAODTAYiEnAGauwWhJBI4q1BaKoBIyatqgAwBSAhjgCDAFS7Kl2e1P2Z7UwINnfFO2e1ThPajZmgCAIadsqYJ+NLs9qAIdnFO2VKF4p22gRFtzTgvFSbaXbQAzbTsU8CjFADCKaR6VKRTSKAPoaiiiuMg+V8U4CjFKBXa2a3HCnCkApwFS2SxRTwOKaBThxUtiA0+HmVfbJ/SmZqW3GZT7CmgLRpppT60h56VaKE60UUhpgBFFISFUsxAAGSScACuf1PWTLmC2YhOjP3b2HoP50N2Hcfq+rAhra2bjo7g/oP8awqXnBox+GOtQ3cQCnKOfXmk46U4UAPA4PrUygkjHNRopJwM1qWlsAAWoAS3tC5GRxWpDCqAYFCKAAAKnQU9gHKvHSpFXpQo9alAoEIFp22nAU4DNADQvtRt9qkxS49KAI9tLtp+BRigBgFLj0p4FMdwOKQBwOtIXAqIsTSYzSuIl8wdqTzD6UzFGKLsBxc0wuaXHrTSKVwPoyiiiuYk+WwKXFKBS4rrbLuAFOAoApwGKlsBQMUZozTc0AGantRkufYCq9WrUfKx9wKa3AnpDS1FNPFAheV1RR3J/l61Yx/41Xu72Czj3Stgnoo5J+grJvdfJylouP9txz+A/x/KsWSR5WLuxZieSTkmk5WAt3+pzXpKk7IgeEB6/X1qj260Gkqb3FcWj6Zowe1HOaAuOxnnGKeopmKmiUswAouMuWcGSGNayAAYxVeBAqjAxVlapASoKsoKgTFWE7UCJVFSqKYoqVR7UAOA4pwHtQBxTwPegBMClx3pQKXFIBuKMU7FBoAjchRVVjk5zU0x5wKixUiExRilxS0ANpcUtFADTTTTzTDSA+jKKKK5yT5fxTsUnFLmugq4dKM0hNBNAC5pKSql9qdrp6briUAkZCDlj9B/XpTGW81It7b2kLGaVVOeFzkngdutcNf+J7u5JW3/wBHj6ZHLH8e34fnTdLdpLd2ZizGQkknJPA6mjmV9BHUXXiB2ytsgQdnfk/gOg/WseWaSdy8rs7HuxzTTSEUNsdxKKDR+FFwA0fSk5paLgHejiijtRcBwIq7ZJlgT0FUgOa07IALmmtxl9OAKnWoF6461MtUBYSrCVWQ1YU8UAWFqVahU1KpoESipBUYNPFIB1LSUtABSHgUppp6UAV5OWplOk+8c02pYg6UUUUgDNFFITQAhNNNOJpjGgD6NooornJPl/NGaTNFdJQuaTNGawfEWsmyi+ywNi4kHLA8op7/AFP6dfSjS12MbrXiNbQtbWhDzjhn6hD6e5/QVyMs0k8rSSuzuxyWY5JqPJJyaKzcrkjs1q6O4xKh65BH8j/SsjNWbCcQXaMThSdp+h/yKSdmM6HHPNGKWk6mrGGKQiloouA2inEcdRSdqdwExSgUYoA560XAF6ite0GIx71k9+latocxjPWmmCLin8KlU981ADjiplPNWMsRkGrCGqqnip1PApCLSnkVMp4qqpqdDQBYU08GoVNSA+9AEmeKWmg0uRQAtITkUvFJQBWk+9TafKBmoyaliFpM0maQn1NIBc0hNJmkzQIUmmE0FuKYx4oGfSVFFFc5IUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCACoATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwDCxzRiloxXUmWNIoxTsUmKaYXEopcUlNMYqDLqPUir1U4v9av1q5VIEJRQaKoYZozSE0maBjhRmm5pQaLAPopuaM0CKup232uxdQMuo3L9R2/HkVyGa7nNchqkH2bUJUAAUncoA7Hn/EfhUsCqDxRSZ5oz0qQFozzSUZ4oEL7ClpOCaKAHZyaPxpBzS0mAZpetJ9KM0hC9qXGelIDT4wSwFIC7AuEzUuKEGFApapaDEPWmmnGkpgIaQ0uD1o5oAaeaQ0pGKQigD61ooorjMz5jBpc1GDTgcV1WLsPxmkxQDSg5o2AQikxTiKQimmAIcSKfQirxqhV0HKg+ozVRGBpKU0h9qsYUlBpO1AC0UlGaYxc0oNNzSikA6sLxHDxDMB3KE/qP61uVn63Hv0yQ4yUIYfnj+RNJgcrmlzTRRUiHZ9KKSlye1IQD/wDXTqaKUdaQC/zopM+opc0mAUo4NJ2pc80AH9KsWy5bNVx9BV61TC5xSS1EiyBQaWgCrGNx9DRj8KdikxQAhpKdijFADMUYI6U/FIR+FAH1hRRRXGZny9mlBqMGnA12NGhJmnA1GDTgaTQrEmciikBp3UUtgG1ZgOY8dwcVWNS25wxU9CM1SeoIsU2nUhq0UNNIaU0lNABooNJTGLQKTilFAC56VX1FQ2nXA9IyfyGasVBfEDT7kn/nk38jSA4vPpS03mndBzmoEGaXNJzmgUmIcKO9HPcmjGKQC96OtGKMdKTAWjrRilx27UCHRglgMVpxqFUAVVtYsncRgfSr2OMAU0gQY9qKUDNKBxTGNxnrRjPbNPAp22gBgFG2pNtLt46UARbeKQrU22k2fjQB9T0UUVxmZ8sg04GowaeDXc0aDwaeDUeacDSaAkBp4NRg04HipYmOpYziRT74pO1J0OaSAvHrTTTjTTWiGNNIaU0VQxDSUppKYwpRSUtDABVPV32aXOfUAfXJA/rV2sfxFNstYoQcFmJP0H/1yKliOcAzS89aTHY9aUVIgx06mnYHpSAGnY96TATp604AmlA9e1KAM0AJijFOA9qcF6YFSA0CnxRF2FOWMuQAK0LeAIoJHNCVwHRR7FAxT8c0/B9MUuKoBoX1pQKeFp+3v0oAjC+1OCZp+32p4SgCMLShKlCc8CnbKAINlJs56VY2e1IUoA+mqKKK4zM+VqeDUYp4r0DUfTh0pg6U9ahiY8U9ajFPXrUsTHjpSUCikBd7D6Uhp3QYpprRDEpKWkqhid6KKKAEHSloooGLXKazc/adQYKQUjG0Ed8df1zW/qd2LOzZwQJG+VB7nv8AgOa5HrzzmpbEGPQ/hSgcUYyacBUiACnY6Y5pQOKeq0ANAp4WnKvTipAlICMLzUiRFyABU0UDORxWjDbBAOOaLAQW9sEAJHNWQnHQVME9qXbzTAhC+tKE9am2HmlCelAEQWnBKlCe1KE5oAjCU8Lx0p4SnhPagCMJTwntUgSl20ARFaQpU+32pCtAj6NooorjIPlUU8U0CnCu9s1HDpTxTBUgqRCinimCnipYmOpRyQPU0lLGMyKPcVIF00lLTc1ohiUlLSGqGJRRRimAUjsqKXYgKBkk9AKdXOazqYnJt4GzGD8xH8RHb6VLdhtlTUr0310WBIjXhAew9fqf8Kp4oHX0pQM9qm5I4DinAZI4pAORUiikAoHt+dSKvfFCDpxVmGBnOAODTAYiEnAGauwWhJBI4q1BaKoBIyatqgAwBSAhjgCDAFS7Kl2e1P2Z7UwINnfFO2e1ThPajZmgCAIadsqYJ+NLs9qAIdnFO2VKF4p22gRFtzTgvFSbaXbQAzbTsU8CjFADCKaR6VKRTSKAPoaiiiuMg+V8U4CjFKBXa2a3HCnCkApwFS2SxRTwOKaBThxUtiA0+HmVfbJ/SmZqW3GZT7CmgLRpppT60h56VaKE60UUhpgBFFISFUsxAAGSScACuf1PWTLmC2YhOjP3b2HoP50N2Hcfq+rAhra2bjo7g/oP8awqXnBox+GOtQ3cQCnKOfXmk46U4UAPA4PrUygkjHNRopJwM1qWlsAAWoAS3tC5GRxWpDCqAYFCKAAAKnQU9gHKvHSpFXpQo9alAoEIFp22nAU4DNADQvtRt9qkxS49KAI9tLtp+BRigBgFLj0p4FMdwOKQBwOtIXAqIsTSYzSuIl8wdqTzD6UzFGKLsBxc0wuaXHrTSKVwPoyiiiuYk+WwKXFKBS4rrbLuAFOAoApwGKlsBQMUZozTc0AGantRkufYCq9WrUfKx9wKa3AnpDS1FNPFAheV1RR3J/l61Yx/41Xu72Czj3Stgnoo5J+grJvdfJylouP9txz+A/x/KsWSR5WLuxZieSTkmk5WAt3+pzXpKk7IgeEB6/X1qj260Gkqb3FcWj6Zowe1HOaAuOxnnGKeopmKmiUswAouMuWcGSGNayAAYxVeBAqjAxVlapASoKsoKgTFWE7UCJVFSqKYoqVR7UAOA4pwHtQBxTwPegBMClx3pQKXFIBuKMU7FBoAjchRVVjk5zU0x5wKixUiExRilxS0ANpcUtFADTTTTzTDSA+jKKKK5yT5fxTsUnFLmugq4dKM0hNBNAC5pKSql9qdrp6briUAkZCDlj9B/XpTGW81It7b2kLGaVVOeFzkngdutcNf+J7u5JW3/wBHj6ZHLH8e34fnTdLdpLd2ZizGQkknJPA6mjmV9BHUXXiB2ytsgQdnfk/gOg/WseWaSdy8rs7HuxzTTSEUNsdxKKDR+FFwA0fSk5paLgHejiijtRcBwIq7ZJlgT0FUgOa07IALmmtxl9OAKnWoF6461MtUBYSrCVWQ1YU8UAWFqVahU1KpoESipBUYNPFIB1LSUtABSHgUppp6UAV5OWplOk+8c02pYg6UUUUgDNFFITQAhNNNOJpjGgD6NooornJPl/NGaTNFdJQuaTNGawfEWsmyi+ywNi4kHLA8op7/AFP6dfSjS12MbrXiNbQtbWhDzjhn6hD6e5/QVyMs0k8rSSuzuxyWY5JqPJJyaKzcrkjs1q6O4xKh65BH8j/SsjNWbCcQXaMThSdp+h/yKSdmM6HHPNGKWk6mrGGKQiloouA2inEcdRSdqdwExSgUYoA560XAF6ite0GIx71k9+latocxjPWmmCLin8KlU981ADjiplPNWMsRkGrCGqqnip1PApCLSnkVMp4qqpqdDQBYU08GoVNSA+9AEmeKWmg0uRQAtITkUvFJQBWk+9TafKBmoyaliFpM0maQn1NIBc0hNJmkzQIUmmE0FuKYx4oGfSVFFFc5IUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card" onclick="showPage('standard')">
+          <div class="card-header">
+            <img src="data:image/png;base64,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" alt="" loading="lazy">
+            <div class="card-header-overlay"></div>
+            <div class="card-header-content">
+              <div class="card-top-row">
+                <div class="card-chips">
+                  <span class="chip" style="background:#7500c0;color:#fff">Standard Approach</span>
+                  <span class="chip-secondary">Pre-Release</span>
+                  
+                </div>
+                <button class="card-bookmark-btn" onclick="event.stopPropagation();toggleBookmark(this)" data-bookmarked="false"><svg width="14" height="18" viewBox="0 0 13.26 18.2" fill="none"><path d="M0 .45C0 .2.2 0 .45 0h12.36C13.05 0 13.26.2 13.26.45v17.3c0 .18-.1.34-.26.41-.16.07-.35.04-.48-.07L6.63 13l-5.89 5.1c-.13.11-.32.13-.48.06C.1 18.09 0 17.93 0 17.75V.45ZM.9.9v15.86l5.43-4.71c.17-.14.42-.14.59 0L12.36 16.76V.9H.9Z" fill="#222" fill-rule="evenodd"/></svg></button>
+              </div>
+              <p class="card-title">[Standard Approach name]</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">Tellus tristique nibh non dictum eget velit adipiscing. Ac nunc risus velit ut arcu quam amet phasellus mauris. Tellus urna lacus ante diam augue a.</p>
+            
+          </div>
+          <div class="card-footer">
+            <span class="card-footer-text"># Methods</span>
+            <div style="flex-shrink:0"><svg width="8" height="13" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div class="pagination">
+    <span class="page-num-active">1</span>
+    <span class="page-of">of 20</span>
+    <button class="page-arrow"><svg width="7" height="12" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></button>
+  </div>
+
+  <!-- Discover Method One -->
+  <div class="discover-section">
+    <h2 class="discover-title">Discover Method One</h2>
+    <p class="discover-desc">Hover each segment on the Method One Unifying Framework for more information.</p>
+    <div class="fw-wrap">
+      <div class="fw-diagram">
+        <div class="fw-outer" onmouseenter="setFW('standard')">
+          <p class="fw-label">Standard Approaches</p>
+          <div class="fw-methods" onmouseenter="event.stopPropagation();setFW('methods')">
+            <p class="fw-methods-label">Methods</p>
+            <div class="fw-deliverables" onmouseenter="event.stopPropagation();setFW('deliverables')">
+              <p class="fw-deliverables-label">Deliverables</p>
+            </div>
+          </div>
+          <div class="fw-techniques" onmouseenter="event.stopPropagation();setFW('techniques')">
+            <p class="fw-techniques-label">Techniques</p>
+          </div>
+        </div>
+        <div class="fw-bottom">
+          <div class="fw-bottom-item">AI Playbooks</div>
+          <div class="fw-bottom-item">Assets, tools &amp; more</div>
+          <div class="fw-bottom-item">KPIs &amp; metrics</div>
+          <div class="fw-bottom-item">Reference Standards</div>
+          <div class="fw-bottom-item">Templates &amp; examples</div>
+        </div>
+      </div>
+      <div class="fw-info">
+        <div class="fw-info-chip" id="fw-chip" style="background:#7500c0"><span id="fw-chip-label">Standard Approaches</span></div>
+        <p class="fw-info-desc" id="fw-desc">Standard Approaches combine multiple Methods into a structured strategy designed to address a specific type of client challenge. They provide a repeatable way to deliver outcomes for common scenarios (e.g., eCommerce Implementation, Application Managed Services).</p>
+        <a href="#" class="fw-info-link" id="fw-link">Go To Standard Approach &nbsp;<svg width="7" height="12" viewBox="0 0 8.35 18.34" fill="none"><path d="M.1.1C.28-.05.54-.05.71.1L8.24 8.9c.14.15.14.38 0 .54L.71 18.19C.54 18.38.28 18.38.1 18.23-.05 18.08-.03 17.82.1 17.65L7.37 9.17.1.69C-.03.51-.05.25.1.1Z" fill="#222" fill-rule="evenodd"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="3,3 19,11 3,19" fill="#a100ff"/></svg>
+          <span class="footer-brand-name">accenture &nbsp;|&nbsp; Method One</span>
+        </div>
+        <p class="footer-copy">Copyright 2001&ndash;2026 Accenture.<br>Accenture confidential. Internal use only.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy statement</a>
+          <a href="#" class="footer-link">Terms of use</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <a href="#" class="footer-col-link">About Accenture</a>
+        <a href="#" class="footer-col-link">Contact us</a>
+        <a href="#" class="footer-col-link">Help Guide</a>
+      </div>
+      <div>
+        <p class="footer-feedback-title">Questions or comments?</p>
+        <p class="footer-feedback-desc">Let us know what we&rsquo;re doing well or where we went wrong.</p>
+        <button class="feedback-btn" onclick="showToast('Thank you for your feedback!')">Provide feedback</button>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page-standard -->
+
+
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════ -->
+<script>
+// Page routing
+function showPage(id){
+  document.querySelectorAll('[id^="page-"]').forEach(p=>p.style.display='none');
+  document.getElementById('page-'+id).style.display='block';
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const map={library:'nav-learn',standard:'nav-methodology'};
+  if(map[id]) document.getElementById(map[id]).classList.add('active');
+  history.pushState({page:id},'','#'+id);
+}
+window.addEventListener('popstate',()=>{
+  const id=location.hash.replace('#','')||'library';
+  showPage(id);
+});
+(function(){const id=location.hash.replace('#','')||'library';if(id!=='library')showPage(id);})();
+
+// Refine toggle
+function toggleRefine(btn){
+  const body=btn.nextElementSibling;
+  const open=body.classList.toggle('open');
+  const svg=btn.querySelector('svg');
+  if(open){
+    svg.innerHTML='<path d="M5 12h14" stroke="#a100ff" stroke-width="1.5" stroke-linecap="round"/>';
+    btn.querySelector('span').style.color='#a100ff';
+  } else {
+    svg.innerHTML='<path d="M12 5v14M5 12h14" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>';
+    btn.querySelector('span').style.color='#222';
+  }
+}
+
+// View toggle
+function setView(prefix,mode){
+  const grid=document.getElementById(prefix+'-grid');
+  const gBtn=document.getElementById(prefix+'-grid-btn');
+  const lBtn=document.getElementById(prefix+'-list-btn');
+  gBtn.classList.toggle('active',mode==='grid');
+  lBtn.classList.toggle('active',mode==='list');
+  if(mode==='grid'){
+    grid.style.gridTemplateColumns='repeat(4,1fr)';
+    grid.querySelectorAll('.card').forEach(c=>{c.style.flexDirection='column';});
+  } else {
+    grid.style.gridTemplateColumns='1fr';
+    grid.querySelectorAll('.card').forEach(c=>{
+      c.style.flexDirection='row';
+      const hdr=c.querySelector('.card-header');
+      if(hdr){hdr.style.width='200px';hdr.style.height='auto';hdr.style.minHeight='100px';hdr.style.flexShrink='0';}
+    });
+  }
+}
+
+// Search filter
+function filterCards(prefix){
+  const q=document.getElementById(prefix+'-search').value.toLowerCase().trim();
+  const cards=document.querySelectorAll('#'+prefix+'-grid .card-wrap');
+  let count=0;
+  cards.forEach(w=>{
+    const show=!q||w.textContent.toLowerCase().includes(q);
+    w.style.display=show?'':'none';
+    if(show)count++;
+  });
+  document.getElementById(prefix+'-count').textContent='('+(q?count:'99+')+')';
+}
+
+// Bookmark
+function toggleBookmark(btn){
+  const path=btn.querySelector('path');
+  const active=btn.dataset.bookmarked==='true';
+  btn.dataset.bookmarked=String(!active);
+  path.setAttribute('fill',active?'#222':'#a100ff');
+  showToast(active?'Bookmark removed':'Bookmarked!');
+}
+
+// Toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// Framework hover
+const FW_DATA={
+  standard:   {label:'Standard Approaches',color:'#7500c0',link:'Go To Standard Approach',desc:'Standard Approaches combine multiple Methods into a structured strategy designed to address a specific type of client challenge. They provide a repeatable way to deliver outcomes for common scenarios (e.g., eCommerce Implementation, Application Managed Services).'},
+  methods:    {label:'Methods',color:'#3d5491',link:'Explore Methods',desc:'Methods are structured sequences of activities that guide teams through specific phases of a project. Each method includes key deliverables and techniques to achieve consistent, high-quality outcomes.'},
+  deliverables:{label:'Deliverables',color:'#222',link:'Browse Deliverables',desc:'Deliverables are the tangible outputs produced during a project — templates, examples, and reference materials that help teams produce high-quality, consistent results for clients.'},
+  techniques: {label:'Techniques',color:'#80a0f7',link:'View Techniques',desc:'Techniques are specific practices and tools used within Methods to accomplish particular tasks or outcomes with precision and repeatability across engagements.'},
+};
+function setFW(id){
+  const d=FW_DATA[id];
+  const chip=document.getElementById('fw-chip');
+  const label=document.getElementById('fw-chip-label');
+  const desc=document.getElementById('fw-desc');
+  const link=document.getElementById('fw-link');
+  chip.style.background=d.color;
+  label.textContent=d.label;
+  desc.style.opacity='0';
+  setTimeout(()=>{desc.textContent=d.desc;desc.style.opacity='1';},120);
+  link.childNodes[0].textContent=d.link+'  ';
+}
+</script>
+</body>
+</html>
